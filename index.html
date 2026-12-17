@@ -1,18 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Portfolio</title>
-</head>
-<body>
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- MVC JavaScript Files (Sundin ang tamang pagkakasunod-sunod) -->
+    <script src="js/model.js" defer></script>
+    <script src="js/view.js" defer></script>
+    <script src="js/controller.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+
+    <!-- HEADER NAVIGATION -->
+    <header class="site-header">
+      <div class="container nav-container">
+        <a href="#" class="logo">DevPortfolio <span>.</span></a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <div class="container">
+        <p class="greeting">Hello, I'm</p>
+        <h1 id="profile-name">Cristan Canete</h1>
+        <h2 id="profile-role"></h2>
+        <p id="profile-bio" class="bio-text"></p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact</a>
+        </div>
+
+      </div>
+
+    </main>
 
 
-    
-</body>
+  </body>
 </html>
-
-
 
 <!--
 …or create a new repository on the command line
@@ -27,6 +62,16 @@ git push -u origin main
 
 …or push an existing repository from the command line
 git remote add origin https://github.com/tanzki/Portfolio.git
+git branch -M main
+git push -u origin main
+
+
+Git initialization and pushing to a remote repository (o mas kilala sa simpleng tawag na uploading a local project to GitHub).
+git config --global user.name "tanzki"
+git config --global user.email "iyong-email@example.com"
+git add .
+git commit -m "first commit Dec 16, 2026 1:55PM"
+git remote set-url origin https://github.com/tanzki/Portfolio.git
 git branch -M main
 git push -u origin main
 
