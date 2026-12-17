@@ -13,7 +13,6 @@
     <script src="js/app.js" defer></script>
   </head>
   <body>
-
     <!-- HEADER NAVIGATION -->
     <header class="site-header">
       <div class="container nav-container">
@@ -31,48 +30,92 @@
 
     <!-- MAIN CONTENT -->
     <main>
-      <div class="container">
-        <p class="greeting">Hello, I'm</p>
-        <h1 id="profile-name">Cristan Canete</h1>
-        <h2 id="profile-role"></h2>
-        <p id="profile-bio" class="bio-text"></p>
-        <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="#contact" class="btn btn-outline">Contact</a>
+      <!-- HERO SECTION -->
+      <section id="home" class="hero">
+        <div class="container">
+          <p class="greeting">Hello, I'm</p>
+          <h1 id="profile-name">Cristan Canete</h1>
+          <h2 id="profile-role"></h2>
+          <p id="profile-bio" class="bio-text"></p>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact</a>
+          </div>
         </div>
+      </section>
 
-      </div>
+      <!-- ABOUT & SKILL SECTION -->
+      <section id="about" class="section-bg-light">
+        <div class="container">
+          <h2 class="section-title">Technical Skills</h2>
 
+          <!-- Skills will be rendered here by the View -->
+          <div id="skills-list" class="skills-container"></div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="projects" class="section">
+        <div class="container">
+          <h2 class="section-title">Projects</h2>
+
+          <!-- Filter Buttons (Controlled by the Controller) -->
+          <div class="filter-buttons">
+            <button class="filter-btn-active" data-category="all">All</button>
+            <button class="filter-btn" data-category="web">Web App</button>
+            <button class="filter-btn" data-category="system">
+              System / Backend
+            </button>
+          </div>
+
+          <!-- Projects will be rendered here by the View -->
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section bg-light">
+        <div class="container contact-container">
+          <h2 class="section-title">Send a Message</h2>
+          <form id="contact-form" class="contact-form">
+            <input
+              type="text"
+              id="sender-name"
+              placeholder="Your Name"
+              required
+            />
+            <input
+              type="email"
+              id="sender-email"
+              placeholder="Your Email"
+              required
+            />
+            <textarea
+              id="sender-message"
+              rows="5"
+              placeholder="Your Message"
+              required
+            ></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p id="form-status" class="form-status"></p>
+          </form>
+        </div>
+      </section>
     </main>
 
-
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; <span id="current-year"></span> <span id="footer-name">Cristan Canete</span> . All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>
 
 <!--
-…or create a new repository on the command line
-echo "# Portfolio" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/tanzki/Portfolio.git
-git push -u origin main 
-
-
-…or push an existing repository from the command line
-git remote add origin https://github.com/tanzki/Portfolio.git
-git branch -M main
-git push -u origin main
-
-
-Git initialization and pushing to a remote repository (o mas kilala sa simpleng tawag na uploading a local project to GitHub).
-git config --global user.name "tanzki"
-git config --global user.email "iyong-email@example.com"
+press ctrl + ` to open terminal and run the following commands to push changes to GitHub:
 git add .
-git commit -m "first commit Dec 16, 2026 1:55PM"
-git remote set-url origin https://github.com/tanzki/Portfolio.git
-git branch -M main
-git push -u origin main
+git commit -m "update sa index.html"
+git push
 
 -->
