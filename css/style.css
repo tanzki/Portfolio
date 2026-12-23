@@ -3,8 +3,8 @@
 :root {
   /* === HEADER === */
   --header-bg: #0c2028c3;
-  --header-text: #71e4f1;
-  --header-accent: #1fe2f7;
+  --header-text: #33daec;
+  --header-accent: #5be4f3;
   --header-border: #5fc4f3;
 
   /* === BODY & SURFACES === */
@@ -38,7 +38,9 @@
 
 html {
   scroll-behavior: smooth;
-  background-image: url("../../../img/Background.jpeg");
+  background-image:
+    linear-gradient(rgba(26, 39, 46, 0.521), rgba(26, 39, 46, 0.521)),
+    url("../../../img/Background.jpeg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -76,6 +78,17 @@ img:hover {
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 12px;
+  font-size: 1.5rem;
+  color: var(--header-text);
+  cursor: pointer;
 }
 
 .nav-container {
@@ -280,3 +293,61 @@ img:hover {
   margin: 10px;
 }
 
+.project-tech {
+  margin-top: 15px;
+  font-size: 0.85rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* CONTACT FORM */
+.contact-container {
+  max-width: 600;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  background-color: var(--card-bg);
+  color: var(--text);
+}
+
+.form-status {
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+}
+
+/* FOOTER */
+.site-footer {
+  background: var(--body-bg);
+  color: var(--text);
+  padding: 30px 0;
+  text-align: center;
+}
+
+.site-footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.social-link a {
+  color: var(--text);
+  text-decoration: none;
+  margin-left: 15px;
+}
+
+.social-links a:hover {
+  color: var(--accent);
+}
