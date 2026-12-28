@@ -2,6 +2,35 @@
 const menuToggle = document.querySelector("#menu-toggle");
 const mainNavigation = document.querySelector("#main-navigation");
 const themeToggle = document.querySelector("#theme-toggle");
+const mainContent = document.querySelector("#home");
+const navigationLinks = Array.from(mainNavigation.querySelectorAll("a"));
+const initialNavigationIndex = navigationLinks.findIndex(
+  (link) => link.hash === window.location.hash,
+);
+const pagePanels = Array.from(mainContent.querySelectorAll("[data-page]"));
+let currentNavigationIndex = Math.max(0, initialNavigationIndex);
+let pageTransition;
+
+// Shows the page panel associated with the current navigation hash.
+const showPageForHash = (hash) => {
+  const matchingLinkIndex = navigationLinks.findIndex(
+    (link) => link.hash === hash,
+  );
+  if (matchingLinkIndex !== -1) currentNavigationIndex = matchingLinkIndex;
+
+  const targetPage = pagePanels.find((panel) => `#${panel.dataset.page}` === hash);
+  if (!targetPage) return null;
+
+  pagePanels.forEach((panel) => {
+    panel.hidden = panel !== targetPage;
+  });
+  return targetPage;
+};
+
+showPageForHash(window.location.hash || "#home");
+window.addEventListener("hashchange", () => {
+  showPageForHash(window.location.hash || "#home");
+});
 
 // Updates the navigation button's accessible state and menu visibility.
 const setMenuOpen = (isOpen) => {
@@ -18,9 +47,39 @@ menuToggle.addEventListener("click", () => {
   setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
 });
 
-// Closes the responsive menu after a navigation link is selected.
-mainNavigation.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setMenuOpen(false));
+// Slides only the active page panel in the selected navigation direction.
+navigationLinks.forEach((link, index) => {
+  link.addEventListener("click", () => {
+    setMenuOpen(false);
+
+    if (index === currentNavigationIndex) return;
+
+    const direction = Math.sign(index - currentNavigationIndex);
+    currentNavigationIndex = index;
+    const activePage =
+      showPageForHash(link.hash) ??
+      pagePanels.find((panel) => !panel.hidden);
+
+    pageTransition?.cancel();
+
+    if (
+      !activePage ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    pageTransition = activePage.animate(
+      [
+        {
+          transform: `translateX(${direction * 48}px)`,
+          opacity: 0,
+        },
+        { transform: "translateX(0)", opacity: 1 },
+      ],
+      { duration: 420, easing: "ease-out" },
+    );
+  });
 });
 
 // Closes the responsive menu when the Escape key is pressed.

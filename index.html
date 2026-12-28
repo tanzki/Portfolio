@@ -25,7 +25,15 @@
     <header class="site-header">
       <!-- Links the brand mark back to the page home. -->
       <a class="logo" href="#home" aria-label="Ghostcode home">
-        <img id="site-logo" src="/img/Logo/GC-Ghostcode-side.png" alt="" />
+        <picture>
+          <source
+            media="(max-width: 530px)"
+            srcset="/img/Logo/GC-Ghost-only.png" />
+          <img
+            id="site-logo"
+            src="/img/Logo/GC-Ghostcode-side.png"
+            alt="" />
+        </picture>
       </a>
       <!-- Provides a link back to the Home section. -->
       <nav
@@ -34,6 +42,10 @@
         aria-label="Main navigation">
         <ul>
           <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#resume">Resume</a></li>
         </ul>
       </nav>
       <!-- Groups the responsive menu and color-theme controls. -->
@@ -89,7 +101,7 @@
 
     <!-- Holds the portfolio's primary page content. -->
     <main id="home">
-      <article class="portfolio-hero">
+      <article class="portfolio-hero" data-page="home">
         <!-- Introduces Cristan and the focus of the portfolio. -->
         <header class="hero-content" aria-labelledby="hero-title">
           <div class="hero-backdrop" aria-hidden="true"></div>
@@ -120,6 +132,31 @@
           </div>
         </header>
       </article>
+      <section
+        class="about-page"
+        id="about"
+        data-page="about"
+        aria-labelledby="about-title"
+        hidden>
+        <article class="hero-copy about-copy">
+          <p class="hero-badge"><span>ABOUT ME</span></p>
+          <h1 id="about-title">About Me</h1>
+          <p class="hero-greeting">
+            Hi, I’m Cristan Cañete, a web developer focused on building clean,
+            reliable, and practical digital solutions. My work includes
+            websites, automation, and other technical projects.
+          </p>
+          <p class="hero-introduction">
+            I value thoughtful structure, clear workflows, and maintainable
+            results. I believe a good solution should not only work well—it
+            should also be easy to understand, use, and improve over time.
+          </p>
+          <p class="hero-introduction">
+            Explore my projects to see how I put that approach into practice,
+            or get in touch to discuss an idea.
+          </p>
+        </article>
+      </section>
     </main>
 
     <!-- Displays the portfolio copyright notice. -->
